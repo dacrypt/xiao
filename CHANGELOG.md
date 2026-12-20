@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0](https://github.com/dacrypt/xiao/compare/v0.8.1...v0.9.0) (2026-12-20)
+
+
+### Added
+
+* **macos:** add a menu-bar status app that shows whether the local dashboard answers, opens it, and can optionally open at login (off by default). It is read-only and never starts or stops the service. Build it from source: it is not in the PyPI package or the Docker image, and this release has no download for it. See [macos/XiaoStatus](https://github.com/dacrypt/xiao/blob/v0.9.0/macos/XiaoStatus/README.md) ([#45](https://github.com/dacrypt/xiao/pull/45)) ([b369831](https://github.com/dacrypt/xiao/commit/b369831483e9a0ead953987c1b6bd009d1f899e1))
+* **matter:** add the matterbridge-xiao plugin for Apple Home and Siri, with typed room areas and pinned mDNS ([773ce30](https://github.com/dacrypt/xiao/commit/773ce30988571ef80493c096434d96e9a2d00437), [6912814](https://github.com/dacrypt/xiao/commit/69128147c1bc065a9cd5bccfb45ea8be3041caf8))
+* **siri:** add `xiao shortcuts export` and `POST /api/voice` for voice commands in Spanish and other languages ([77b1cad](https://github.com/dacrypt/xiao/commit/77b1cad244017f9f7038aa7e4f5ef5b2f55cb395))
+* **rooms:** read room IDs and names from the robot's own map; `xiao map rooms` warns about aliases that point to another room ([1e64038](https://github.com/dacrypt/xiao/commit/1e640388404e320659bfddc9e0e745b31f780609))
+* **web:** add the `POST /api/clean/zone` endpoint ([8fcf1b8](https://github.com/dacrypt/xiao/commit/8fcf1b840286e187b47ec135e0121e4c669599e1))
+* resume a job paused for a water refill, like the Mi Home app ([ae3937b](https://github.com/dacrypt/xiao/commit/ae3937b211b5e6c341b8d1b0fd3a99645a3c5768))
+* stop mop drying before starting a clean, so the robot no longer ignores the request ([6912814](https://github.com/dacrypt/xiao/commit/69128147c1bc065a9cd5bccfb45ea8be3041caf8))
+
+
+### Fixed
+
+* **rooms:** make room cleaning work on the X20+: the start command goes through the cloud, with the local network as fallback ([a7f3cd6](https://github.com/dacrypt/xiao/commit/a7f3cd61ccf4c99099e7d3255941d5732e5b246d), [dda57e3](https://github.com/dacrypt/xiao/commit/dda57e354f02736cce52b3f02245121693dd7ba7))
+* **zones:** clean only the requested zones instead of starting a full clean ([86372fc](https://github.com/dacrypt/xiao/commit/86372fc4d5ad038520203e8668f7ce385e7a0be6))
+* **rooms:** check that a clean really started when the robot was drying the mop ([c64b202](https://github.com/dacrypt/xiao/commit/c64b202e176f4f21c39fa7a95c3d0fc4f0d0b99b))
+* **cloud:** refresh expired sessions on HTTP 426 and repair `xiao setup browser-login` ([bbf036e](https://github.com/dacrypt/xiao/commit/bbf036ea199b1ea7e2e1d33cb17139e6a7a890ee))
+* **lan:** wait between connection attempts when the robot briefly stops answering ([b7b4b78](https://github.com/dacrypt/xiao/commit/b7b4b78b2d71ce6590e90cc974f65d3600f8a787))
+* **matter:** show water-tank errors in Home by keeping them within Matter's 64-character limit ([b7617c7](https://github.com/dacrypt/xiao/commit/b7617c77e1319597c483920a68a5dd41c86aefd3))
+* **siri:** start shortcut names with "Aspiradora" so Home rooms don't capture them ([12e2aea](https://github.com/dacrypt/xiao/commit/12e2aeab36a6152ecc14291b3051fc7aa45a428d))
+* harden room cleaning, voice commands and the Matter plugin: an ignored start is reported as an error, and an empty room never starts a full clean ([1de0150](https://github.com/dacrypt/xiao/commit/1de015008bd6f68308bd9feaec54e50a79ee2ef8))
+
+
+### Documentation
+
+* say which Siri languages drive the Matter vacuum ([56efda5](https://github.com/dacrypt/xiao/commit/56efda592224413fcdcbcb06d26d98f523260b9e))
+
 ## [0.8.1](https://github.com/dacrypt/xiao/compare/v0.8.0...v0.8.1) (2026-11-04)
 
 
