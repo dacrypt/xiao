@@ -23,6 +23,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 plutil -lint "$APP/Contents/Info.plist"
-# Firma ad hoc local (sin identidad de desarrollador); no cambia ajustes de seguridad.
-codesign --force --sign - "$APP"
+# Firma ad hoc por defecto; CODESIGN_IDENTITY permite usar una identidad propia. No cambia ajustes de seguridad.
+codesign --force --sign "${CODESIGN_IDENTITY:--}" "$APP"
+codesign --verify --strict "$APP"
 echo "Listo: $(pwd)/$APP"

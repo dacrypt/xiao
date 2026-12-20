@@ -32,31 +32,34 @@ final class StatusModel: ObservableObject {
 /// Abrir al iniciar sesión: solo afecta a ESTA app. Nunca se registra sin que la persona lo marque.
 @MainActor
 final class LoginItemModel: ObservableObject {
-    @Published var status: SMAppService.Status = SMAppService.mainApp.status
+    @Published var view = LoginItemModel.read()
     @Published var error: String?
 
-    var isOn: Bool { status == .enabled || status == .requiresApproval }
+    private static func status() -> LoginItemStatus {
+        switch SMAppService.mainApp.status {
+        case .notRegistered: return .notRegistered
+        case .enabled: return .enabled
+        case .requiresApproval: return .requiresApproval
+        case .notFound: return .notFound
+        @unknown default: return .unknown
+        }
+    }
 
-    func reload() { status = SMAppService.mainApp.status }
+    private static func read() -> LoginItemView {
+        LoginItemView(status: status(), inApplications: InstallLocation.isApplications(Bundle.main.bundlePath))
+    }
+
+    func reload() { view = Self.read() }
 
     func set(_ on: Bool) {
         error = nil
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            error = LoginItemView.problem(wanted: on, status: Self.status())
         } catch {
             self.error = "macOS no permitió el cambio: \(error.localizedDescription)"
         }
         reload()
-    }
-
-    var statusText: String {
-        switch status {
-        case .enabled: return "Estado leído de macOS: activado."
-        case .notRegistered: return "Estado leído de macOS: desactivado."
-        case .requiresApproval: return "Estado leído de macOS: falta tu aprobación en Ajustes del Sistema → General → Ítems de inicio."
-        case .notFound: return "Estado leído de macOS: no disponible para esta copia de la app."
-        @unknown default: return "Estado leído de macOS: desconocido."
-        }
     }
 }
 
@@ -132,8 +135,12 @@ struct ContentView: View {
     private var loginTab: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Abrir al entrar en macOS").font(.headline)
-            Toggle("Abrir esta app al iniciar sesión", isOn: Binding(get: { login.isOn }, set: { login.set($0) }))
-            Text(login.statusText).font(.caption)
+            Toggle("Abrir esta app al iniciar sesión", isOn: Binding(get: { login.view.isOn }, set: { login.set($0) }))
+                .disabled(!login.view.canToggle)
+            Text(login.view.text).font(.caption)
+            if let hint = login.view.hint {
+                Label(hint, systemImage: "info.circle").font(.caption).fixedSize(horizontal: false, vertical: true)
+            }
             if let error = login.error { Text(error).font(.caption).foregroundStyle(.red) }
             Text("Afecta solo a esta app de la barra de menús. No cambia cómo ni cuándo se inicia el servicio de Xiao.")
                 .fixedSize(horizontal: false, vertical: true)
