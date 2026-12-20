@@ -2,6 +2,9 @@
 # Compila XiaoStatus.app (solo macOS). No instala nada, no toca LaunchAgents ni el servicio de xiao.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# La versión vive solo en pyproject.toml (ver PUBLISHING.md).
+VERSION="$(sed -n 's/^version = "\([0-9][0-9.]*\).*"$/\1/p' ../../pyproject.toml | head -1)"
+[ -n "$VERSION" ] || { echo "No pude leer la versión de pyproject.toml" >&2; exit 1; }
 swift build -c release --product XiaoStatus
 APP="build/XiaoStatus.app"
 rm -rf "$APP"
@@ -22,6 +25,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>NSHumanReadableCopyright</key><string>MIT</string>
 </dict></plist>
 PLIST
+plutil -replace CFBundleShortVersionString -string "$VERSION" "$APP/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "$VERSION" "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 # Firma ad hoc por defecto; CODESIGN_IDENTITY permite usar una identidad propia. No cambia ajustes de seguridad.
 codesign --force --sign "${CODESIGN_IDENTITY:--}" "$APP"
