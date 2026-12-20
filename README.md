@@ -505,6 +505,8 @@ the **Aspiradora** node from the iPhone Home app (iOS 18.4+; a HomePod or Apple
 TV is needed for remote control). Full guide:
 [integrations/matterbridge-xiao/README.md](integrations/matterbridge-xiao/README.md).
 
+**Menu-bar status app (macOS, read-only):** [macos/XiaoStatus](macos/XiaoStatus/README.md) shows whether the dashboard answers `/api/health`. It never starts/stops the service or sends robot commands.
+
 ### Siri in Spanish (or any language): Shortcuts
 
 Apple only understands robot-vacuum voice commands in US English, so «Oye Siri,
