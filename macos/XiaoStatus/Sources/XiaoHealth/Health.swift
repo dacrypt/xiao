@@ -15,7 +15,7 @@ public enum XiaoEndpoint {
 }
 
 /// Por qué falló un intento de conexión (solo lo que sabemos con certeza).
-public enum ProbeFailure: Equatable {
+public enum ProbeFailure: Error, Equatable {
     case connectionRefused
     case timedOut
     case other(String)
