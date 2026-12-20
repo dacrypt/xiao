@@ -135,3 +135,14 @@ jobs:
           test "$expected" = "$actual"
           set +e; docker run --rm -e XIAO_NO_CTA=1 xiao:ci status --json; code=$?; set -e
           test "$code" -eq 2
+
+  macos-status-app:
+    # Solo compila y prueba la app de barra de menús (macos/XiaoStatus). No publica nada.
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: macos/XiaoStatus
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: ./scripts/build-app.sh

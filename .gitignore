@@ -41,3 +41,7 @@ tank_state.json
 .claude/*
 !.claude/skills/
 .omc/
+
+# macOS app build output (hatch only reads this file, not nested .gitignore files)
+macos/**/.build/
+macos/**/build/
